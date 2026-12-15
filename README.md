@@ -25,7 +25,8 @@ Eagle ライブラリ読み込み（テスト用）は `npm run dev` では常�
    - `files.content.read`
    - `files.content.write`
 4. **Settings** タブ
-   - **OAuth 2 › Redirect URIs** に次の2つを追加（末尾の `/` まで完全一致が必要）
+   - **OAuth 2 › Redirect URIs** に次を追加（末尾の `/` まで完全一致が必要）
+     - `https://tehon.pikopon.net/`（カスタムドメイン）
      - `https://tehon.<アカウントのサブドメイン>.workers.dev/`（Cloudflare の公開 URL）
      - `http://localhost:5173/`
      - `http://localhost:47615/`（デスクトップ版）
@@ -84,6 +85,6 @@ cd desktop && npm install && npm start
 
 ### ストア版（Chrome ウェブストア・Edge アドオン）
 
-`npm run extension:store` で `dist-extension/tehon-store.zip` を作ります。`manifest.json` の `key` を外します（ID はストアが決める）。審査で求められた場合は `NO_RECORD=1 npm run extension:store` で動画の録画（`extension/features.js` の `RECORD`）を切ったものを作れます。公開後、ストアの ID の `https://<ID>.chromiumapp.org/` を Dropbox の Redirect URIs に追加します。プライバシーポリシーは `public/privacy.html`。ストアに書く URL は `https://tehon.pikoponpoko.workers.dev/privacy`（`/privacy.html` は Workers が `/privacy` へリダイレクトする）。サービスワーカーはこのページをアプリ画面に差し替えない。
+`npm run extension:store` で `dist-extension/tehon-store.zip` を作ります。`manifest.json` の `key` を外します（ID はストアが決める）。審査で求められた場合は `NO_RECORD=1 npm run extension:store` で動画の録画（`extension/features.js` の `RECORD`）を切ったものを作れます。公開後、ストアの ID の `https://<ID>.chromiumapp.org/` を Dropbox の Redirect URIs に追加します。プライバシーポリシーは `public/privacy.html`。ストアに書く URL は `https://tehon.pikopon.net/privacy`（`/privacy.html` は Workers が `/privacy` へリダイレクトする）。サービスワーカーはこのページをアプリ画面に差し替えない。
 
 ストアの画像基準（https://developer.chrome.com/docs/webstore/images ）に沿った画像は `sh scripts/extension-icons.sh`（ffmpeg が必要）で `desktop/icon-mac.png`（透過のイラスト）から書き出します。`extension/icons/` の 16・32・48・128（128 はイラストを 96×96 に収め周囲 16px 透過）と、`dist-extension/` のプロモーション画像 440×280・1400×560。

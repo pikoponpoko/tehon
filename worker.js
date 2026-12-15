@@ -1,7 +1,7 @@
 // Serves the built app (./dist) and /api/ogp, which returns a page's preview image (og:image etc.).
 // Browsers can't read other sites' HTML (CORS), so the Worker fetches it and proxies the image.
 
-const UA = "Mozilla/5.0 (compatible; Tehon/1.0; +https://tehon.pikoponpoko.workers.dev/) facebookexternalhit/1.1";
+const UA = "Mozilla/5.0 (compatible; Tehon/1.0; +https://tehon.pikopon.net/) facebookexternalhit/1.1";
 const MAX_IMAGE = 8 << 20;
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "image/bmp"];
 
