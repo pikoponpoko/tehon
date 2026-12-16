@@ -56,7 +56,7 @@ Eagle ライブラリ読み込み（テスト用）は `npm run dev` では常�
 
 - `desktop/package.json` の `version` を上げて main に push すると、GitHub Actions（`.github/workflows/desktop.yml`）がインストーラーを作り Release `v<version>` として公開します。それ以外の push ではビルドのみ（Actions の Artifacts に exe）
 - インストーラーは同じ appId で上書きするため、旧バージョンは自動でアンインストールされます
-- 設定の「アップデートを確認」は最新の Release と比べ、新しければダウンロードページへのリンクを出します
+- 設定の「アップデートを確認」は最新の Release と比べ、新しければダウンロードページへのリンクを表示します
 
 ```sh
 npm run build
@@ -73,7 +73,7 @@ cd desktop && npm install && npm start
 - 「URLを保存」でページをブックマークとして追加
 - Pinterest と X の画像は原寸版を保存
 - すべてのサイトへのアクセス権は `optional_host_permissions` にしてあり、初めて保存するときに一度だけ許可を求める（許可しなくても、ページ自身から取れる画像は保存できる）
-- 動画も一覧に出る。ファイルとして取れる動画はそのまま保存し、Instagram のように配信形式で再生される動画は、ページ上で最初から1回再生して録画（Chrome では MP4、使えない環境では WebM）。録画は動画の長さだけ時間がかかり、その間はタブを閉じない。60MB を超える録画は保存しない
+- 動画も一覧に表示されます。ファイルとして取れる動画はそのまま保存し、Instagram のように配信形式で再生される動画は、ページ上で最初から1回再生して録画（Chrome では MP4、使えない環境では WebM）。録画は動画の長さだけ時間がかかり、その間はタブを閉じない。60MB を超える録画は保存しない
 
 ### 読み込み
 
@@ -85,6 +85,6 @@ cd desktop && npm install && npm start
 
 ### ストア版（Chrome ウェブストア・Edge アドオン）
 
-`npm run extension:store` で `dist-extension/tehon-store.zip` を作ります。`manifest.json` の `key` を外します（ID はストアが決める）。審査で求められた場合は `NO_RECORD=1 npm run extension:store` で動画の録画（`extension/features.js` の `RECORD`）を切ったものを作れます。公開後、ストアの ID の `https://<ID>.chromiumapp.org/` を Dropbox の Redirect URIs に追加します。プライバシーポリシーは `public/privacy.html`。ストアに書く URL は `https://tehon.pikopon.net/privacy`（`/privacy.html` は Workers が `/privacy` へリダイレクトする）。サービスワーカーはこのページをアプリ画面に差し替えない。
+`npm run extension:store` で `dist-extension/tehon-store.zip` を作ります。`manifest.json` の `key` を外します（ID はストアが決める）。審査で求められた場合は `NO_RECORD=1 npm run extension:store` で動画の録画（`extension/features.js` の `RECORD`）を無効にしたビルドを作成できます。公開後、ストアの ID の `https://<ID>.chromiumapp.org/` を Dropbox の Redirect URIs に追加します。プライバシーポリシーは `public/privacy.html`。ストアに書く URL は `https://tehon.pikopon.net/privacy`（`/privacy.html` は Workers が `/privacy` へリダイレクトする）。サービスワーカーはこのページをアプリ画面に差し替えない。
 
 ストアの画像基準（https://developer.chrome.com/docs/webstore/images ）に沿った画像は `sh scripts/extension-icons.sh`（ffmpeg が必要）で `desktop/icon-mac.png`（透過のイラスト）から書き出します。`extension/icons/` の 16・32・48・128（128 はイラストを 96×96 に収め周囲 16px 透過）と、`dist-extension/` のプロモーション画像 440×280・1400×560。
